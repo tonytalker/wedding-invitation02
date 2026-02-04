@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>張瑞庭 & 何立文 婚禮邀請函</title>
+    <style>
+        body, html {
+            margin: 0; padding: 0;
+            background-color: #fff5f7;
+            width: 100%;
+            overflow-x: hidden;
+            font-family: "Microsoft JhengHei", sans-serif;
+        }
+
+        /* 1. 櫻花飄落容器 */
+        #sakura-container {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            pointer-events: none; /* 讓點擊可以穿透，不影響按鈕點擊 */
+            z-index: 99;
+        }
+
+        .sakura {
+            position: absolute;
+            background-color: #ffb7c5;
+            border-radius: 100% 0 100% 0;
+            opacity: 0.7;
+            transform-origin: center;
+            animation: fall linear infinite;
+        }
+
+        @keyframes fall {
+            0% { transform: translateY(-10vh) translateX(0) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(110vh) translateX(100px) rotate(360deg); opacity: 0; }
+        }
+
+        /* 2. 圖片排版 */
+        .page-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 100%;
+            position: relative;
+            z-index: 10;
+        }
+
+        .wedding-image {
+            width: 100%;
+            max-width: 600px;
+            display: block;
+            margin: 0 auto;
+        }
+
+        /* 3. 音樂控制按鈕 */
+        #music-control {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            width: 45px;
+            height: 45px;
+            background: rgba(214, 138, 154, 0.9);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            cursor: pointer;
+            z-index: 1000;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            font-size: 20px;
+        }
+
+        .rotating {
+            animation: rotate 3s linear infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        /* 4. 問卷懸浮按鈕 */
+        .floating-btn {
+            position: fixed;
+            bottom: 25px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: #d68a9a;
+            color: white;
+            padding: 12px 35px;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            z-index: 1001;
+        }
+
+        .footer-space { height: 80px; }
+    </style>
+</head>
+<body>
+
+    <div id="music-control" onclick="toggleMusic()">🎵</div>
+    <audio id="bgm" loop>
+        <source src="heart.mp3" type="audio/mpeg">
+    </audio>
+
+    <div id="sakura-container"></div>
+
+    <div class="page-container">
+        <img src="images/1.jpg" class="wedding-image">
+        <img src="images/2.jpg" class="wedding-image">
+        <img src="images/3.jpg" class="wedding-image">
+        <img src="images/4.jpg" class="wedding-image">
+        <img src="images/5.jpg" class="wedding-image">
+    </div>
+
+    <a href="https://docs.google.com/forms/d/e/1FAIpQLSde2KT9lzcJSZFBqeXPXoFW-7CnN2242GASaj7FDYFS56FV-w/viewform" 
+       target="_blank" class="floating-btn">
+       📝 填寫出席問卷
+    </a>
+
+    <div class="footer-space"></div>
+
+    <script>
+        // 1. 櫻花動畫邏輯
+        function createSakura() {
+            const container = document.getElementById('sakura-container');
+            const petal = document.createElement('div');
+            petal.className = 'sakura';
+            
+            // 隨機尺寸與位置
+            const size = Math.random() * 10 + 10 + 'px';
+            petal.style.width = size;
+            petal.style.height = size;
+            petal.style.left = Math.random() * 100 + 'vw';
+            
+            // 隨機動畫時間
+            const duration = Math.random() * 3 + 4 + 's';
+            petal.style.animationDuration = duration;
+            
+            container.appendChild(petal);
+
+            // 動畫結束後移除
+            setTimeout(() => {
+                petal.remove();
+            }, 7000);
+        }
+
+        // 每 300 毫秒產生一片櫻花
+        setInterval(createSakura, 300);
+
+        // 2. 音樂播放邏輯
+        const audio = document.getElementById('bgm');
+        const btn = document.getElementById('music-control');
+
+        function toggleMusic() {
+            if (audio.paused) {
+                audio.play();
+                btn.classList.add('rotating');
+                btn.innerHTML = '🌸';
+            } else {
+                audio.pause();
+                btn.classList.remove('rotating');
+                btn.innerHTML = '🎵';
+            }
+        }
+    </script>
+</body>
+</html>
